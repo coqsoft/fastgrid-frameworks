@@ -1,0 +1,26 @@
+name: Package documentation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check README pages, screenshots and package metadata
+        run: node .github/scripts/check-package-docs.mjs
+      - name: Check CLI syntax without running the generators
+        run: |
+          for cli in fastgrid/fastgrid.mjs create-fastgrid/create-fastgrid.mjs create-fastgrid-*/create-fastgrid-*.js; do
+            node --check "$cli"
+          done

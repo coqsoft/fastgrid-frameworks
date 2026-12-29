@@ -1,36 +1,36 @@
-# fastgrid-angular — Angular Data Grid and FastSheet Spreadsheet
+# FastGrid for Angular — Data Grid & XLSX Spreadsheet
 
 [![npm version](https://img.shields.io/npm/v/fastgrid-angular.svg)](https://www.npmjs.com/package/fastgrid-angular)
-[![npm downloads](https://img.shields.io/npm/dm/fastgrid-angular.svg)](https://www.npmjs.com/package/fastgrid-angular)
-[![TypeScript](https://img.shields.io/badge/TypeScript-yes-DDFF00.svg?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Angular 17+](https://img.shields.io/badge/Angular-17%2B-FF3E00.svg?logo=angular&logoColor=white)](https://angular.dev/)
+[![Angular 17+](https://img.shields.io/badge/Angular-17%2B-15657d.svg)](https://www.treegrid.com/FDoc/FastGridAngular.html)
+[![TypeScript declarations](https://img.shields.io/badge/TypeScript-included-3178c6.svg)](https://www.treegrid.com/FDoc/FastGridAngular.html)
 
-`fastgrid-angular` is the official Angular wrapper 
-for [**FastGrid**](https://www.treegrid.com/FastGrid.html) 
-and [**FastSheet**](https://www.treegrid.com/FastSheet.html)
-by COQsoft.
+Add an editable data grid or an XLSX editor to an Angular app with one standalone component. Bind data with `[src]`, listen for edits with `(setValue)` and access the API with `ViewChild`.
 
-Use it to add a high-performance Angular data grid, Angular tree grid or Angular
-spreadsheet to a TypeScript application. FastGrid supports virtual scrolling,
-editable cells, large datasets, sorting, filtering, grouping, pivot grids,
-hierarchical data, XLSX/CSV import and export, formulas, conditional formatting
-and AI-assisted data operations.
-
-[Angular documentation](https://www.treegrid.com/FDoc/FastGridAngular.html) ·
-[FastGrid](https://www.treegrid.com/FastGrid) ·
-[FastSheet](https://www.treegrid.com/FastSheet) ·
-[API documentation](https://www.treegrid.com/FDoc/Glossary.htm)
-
-## Installation
+**[Live grid](https://www.treegrid.com/FExamples/Complex/02-Sets/Sets.html)** · [Pivot table](https://www.treegrid.com/FExamples/Complex/03-Pivot/Pivot.html) · [XLSX editor](https://www.treegrid.com/FExamples/Complex/05-Excel/Excel.html) · [1M-row XLSX demo](https://www.treegrid.com/FExamples/Complex/07-Excel1M/Excel1M.html) · [Angular guide](https://www.treegrid.com/FDoc/FastGridAngular.html) · [Pricing](https://www.treegrid.com/Prices)
 
 ```bash
 npm install fastgrid-angular
 ```
 
-The package contains TypeScript declarations and an Angular standalone
-component.
+Need a new project? Use [`create-fastgrid-angular`](https://www.npmjs.com/package/create-fastgrid-angular) instead. COQsoft’s wrapper is MIT-licensed. The runtime is a [commercial trial](https://www.treegrid.com/Licensing).
 
-## Angular quick start
+[![FastGrid: orders grouped by region, with expandable rows, monthly totals and in-cell charts](https://raw.githubusercontent.com/coqsoft/fastgrid-frameworks/main/.github/images/fastgrid-column-sets.png)](https://www.treegrid.com/FExamples/Complex/02-Sets/Sets.html)
+
+[Explore the live grid](https://www.treegrid.com/FExamples/Complex/02-Sets/Sets.html): expand a group to see how the same grid displays customer records, charts and monthly detail rows with different columns. Choose the million-row dataset under **Data** to test virtual scrolling.
+
+## Start a new Angular project
+
+If you don't already have an app, run this command with Node.js 22.22.3+ and npm:
+
+```bash
+npm create fastgrid-angular@latest my-grid
+```
+
+Choose `quick-start` for one grid or `examples` for large datasets, pivot tables and XLSX workbooks. Accept the prompt to install dependencies and start the dev server.
+
+## Render a grid
+
+Import `FastGridComponent` in a standalone component. The wrapper declares Angular 17+ and RxJS 7.8+ as peer dependencies.
 
 ```ts
 import { Component } from "@angular/core";
@@ -40,57 +40,36 @@ import { FastGridComponent } from "fastgrid-angular";
    selector: "app-root",
    standalone: true,
    imports: [FastGridComponent],
-   template: `
-      <fast-grid
-         [src]="src"
-         style="display:block;width:100%;height:500px">
-      </fast-grid>
-   `
+   template: `<fast-grid [src]="src" style="display:block;height:500px"></fast-grid>`
 })
 export class AppComponent {
    readonly src = {
-      Cols: [
-         { id: "Name", Width: 180 },
-         { id: "Country", Width: 140 },
-         { id: "Orders", Type: "Number", Width: 100 }
-      ],
-      Head: [
-         {
-            D: "Header",
-            V: {
-               Name: "Customer",
-               Country: "Country",
-               Orders: "Orders"
-            }
-         }
-      ],
+      Cols: ["Customer", "Country", "Orders"],
+      Head: [{ D: "Header", V: { Customer: "Customer", Country: "Country", Orders: "Orders" } }],
       Body: [
-         { V: { Name: "Alice", Country: "United States", Orders: 120 } },
-         { V: { Name: "Bob", Country: "Germany", Orders: 85 } },
-         { V: { Name: "Carol", Country: "Japan", Orders: 164 } }
+         { V: { Customer: "Alice", Country: "United States", Orders: 120 } },
+         { V: { Customer: "Bob", Country: "Germany", Orders: 85 } }
       ]
    };
 }
 ```
 
-## Create a complete Angular example project
+`Cols` defines the columns, `Head` sets their labels and `Body` supplies row values. Give the grid a height so it has space to scroll.
 
-For a ready-to-run project use the official generator:
+## Open an XLSX workbook with FastSheet
 
-```bash
-npm create fastgrid-angular@latest my-fastgrid-app
+Keep the component above and replace its `src` definition with this one. Serve an XLSX file at `/reports/orders.xlsx` in your app, or change the URL to point to your file.
+
+```ts
+readonly src = [
+   { Cfg: { Style: "Bare" } },
+   "/reports/orders.xlsx"
+];
 ```
 
-Available templates include:
+[![FastSheet: an audit workbook with a formula bar, a selected range and multiple worksheets](https://raw.githubusercontent.com/coqsoft/fastgrid-frameworks/main/.github/images/fastsheet-xlsx.png)](https://www.treegrid.com/FExamples/Complex/05-Excel/Excel.html)
 
-- minimal Angular quick start;
-- FastGrid and FastSheet tutorials;
-- advanced examples with large datasets;
-- tree grids and pivot grids;
-- XLSX spreadsheet examples;
-- optional localhost Node.js server examples.
-
-See [`create-fastgrid-angular`](https://www.npmjs.com/package/create-fastgrid-angular).
+[Try the sample workbook](https://www.treegrid.com/FExamples/Complex/05-Excel/Excel.html) or [open a million-row sheet](https://www.treegrid.com/FExamples/Complex/07-Excel1M/Excel1M.html). You can switch worksheets, edit formulas and format cell ranges without installing a second Angular package.
 
 ## FastGrid trial entry point
 
@@ -136,35 +115,10 @@ import "./FGridE.js";
 
 Do not publish or commit your registered `FGridE.js` or FastGrid serial code.
 
-## FastGrid and FastSheet in one application
-
-FastGrid and FastSheet use the same runtime. One registered `FGridE.js` can
-display both data grids and spreadsheet workbooks in the same Angular
-application.
-
-Use FastGrid for:
-
-- enterprise data grids;
-- editable data tables;
-- tree grids and hierarchical data;
-- virtual scrolling over very large datasets;
-- grouping, sorting, filtering and searching;
-- pivot grids and aggregation;
-- custom row and column layouts.
-
-Use FastSheet for:
-
-- XLSX files and workbook editing;
-- browser-based spreadsheets;
-- multiple sheets;
-- editable formulas;
-- Excel-like formatting;
-- spreadsheet images and charts.
-
 ## Accessing the FastGrid API with `ViewChild`
 
 ```html
-<fast-grid #grid [src]="src"></fast-grid>
+<fast-grid #grid [src]="src" style="display:block;height:320px"></fast-grid>
 
 <button type="button" (click)="readValue()">Read value</button>
 <button type="button" (click)="writeValue()">Write value</button>
@@ -369,21 +323,9 @@ When using Angular SSR:
 
 ## Large datasets and virtual scrolling
 
-FastGrid renders visible cells rather than creating DOM elements for the entire
-dataset. It is designed for use cases involving very large row and column
-counts, including datasets with millions of records.
+FastGrid renders visible cells instead of creating DOM elements for the entire dataset. In the [column sets demo](https://www.treegrid.com/FExamples/Complex/02-Sets/Sets.html), choose a larger dataset under **Data**, then scroll, sort and expand groups. Try the [pivot grid](https://www.treegrid.com/FExamples/Complex/03-Pivot/Pivot.html) to compare totals by location and date.
 
-Actual performance depends on:
-
-- browser and device;
-- row and column layout;
-- custom HTML and render logic;
-- enabled features;
-- data format;
-- event handlers;
-- network and server architecture.
-
-Use the supplied examples to benchmark your actual application configuration.
+Performance depends on your data format, browser, device, layout, event handlers, formulas and custom cell content. [Measure a representative workload](https://github.com/coqsoft/fastgrid-frameworks/blob/main/PERFORMANCE.md) before choosing a configuration.
 
 ## AI-assisted Angular data grids
 
@@ -405,17 +347,13 @@ API keys must not be embedded in public production frontend code. Production
 applications should communicate with AI services through an appropriately
 secured server-side bridge or another approved credential mechanism.
 
-## Documentation
+## Documentation and support
 
-- [FastGrid Angular integration](https://www.treegrid.com/FDoc/FastGridAngular.html)
-- [FastGrid product page](https://www.treegrid.com/FastGrid)
-- [FastSheet product page](https://www.treegrid.com/FastSheet)
-- [Documentation index and glossary](https://www.treegrid.com/FDoc/Glossary.htm)
-- [API and attribute search](https://www.treegrid.com/FDoc/SearchAttr.html)
-- [Live examples](https://www.treegrid.com/Examples)
-- [Licensing](https://www.treegrid.com/Licensing)
-- [Prices](https://www.treegrid.com/Prices)
-- [Purchase](https://www.treegrid.com/Purchase)
+[Angular integration](https://www.treegrid.com/FDoc/FastGridAngular.html) · [API search](https://www.treegrid.com/FDoc/SearchAttr.html) · [All examples](https://www.treegrid.com/Examples) · [Performance guide](https://github.com/coqsoft/fastgrid-frameworks/blob/main/PERFORMANCE.md)
+
+[Source](https://github.com/coqsoft/fastgrid-frameworks/tree/main/fastgrid-angular) · [Integration issues](https://github.com/coqsoft/fastgrid-frameworks/issues) · [Changelog](https://github.com/coqsoft/fastgrid-frameworks/blob/main/CHANGELOG.md) · [COQsoft support](https://www.treegrid.com/Contacts)
+
+[FastGrid](https://www.treegrid.com/FastGrid) · [FastSheet](https://www.treegrid.com/FastSheet) · [Customer references](https://www.treegrid.com/References) · [Licensing](https://www.treegrid.com/Licensing) · [Purchase](https://www.treegrid.com/Purchase)
 
 ## FAQ
 
@@ -464,6 +402,8 @@ Yes. AI integration is optional. FastGrid can be controlled entirely through
 its user interface and JavaScript/TypeScript API.
 
 ## License
+
+[License](https://github.com/coqsoft/fastgrid-frameworks/blob/main/fastgrid-angular/LICENSE.md) · [Notices](https://github.com/coqsoft/fastgrid-frameworks/blob/main/fastgrid-angular/NOTICE.md) · [Production licensing](https://www.treegrid.com/Licensing)
 
 The Angular wrapper source code is open source.
 

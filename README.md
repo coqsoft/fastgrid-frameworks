@@ -1,162 +1,61 @@
-# FastGrid framework integrations
+# FastGrid & FastSheet
 
-Official open-source framework wrappers, project generators, tutorials and
-examples for **FastGrid** and **FastSheet** by **COQsoft**.
+**Build an editable data grid or an XLSX editor in your web app.** Group orders by region, expand a customer to see monthly totals, or open a workbook and edit its formulas. Both views use the same JavaScript runtime.
 
-FastGrid is a high-performance JavaScript and TypeScript data grid for
-applications that need to display, edit and analyze large datasets in the
-browser. FastSheet uses the same `FGridE.js` runtime with spreadsheet-oriented
-features, including workbook and XLSX editing.
+**[Live grid](https://www.treegrid.com/FExamples/Complex/02-Sets/Sets.html)** · [Pivot table](https://www.treegrid.com/FExamples/Complex/03-Pivot/Pivot.html) · [XLSX editor](https://www.treegrid.com/FExamples/Complex/05-Excel/Excel.html) · [1M-row XLSX demo](https://www.treegrid.com/FExamples/Complex/07-Excel1M/Excel1M.html) · [API docs](https://www.treegrid.com/FDoc/Glossary.htm) · [Pricing](https://www.treegrid.com/Prices)
 
-[FastGrid](https://www.treegrid.com/FastGrid) ·
-[FastSheet](https://www.treegrid.com/FastSheet) ·
-[Documentation](https://www.treegrid.com/FDoc/Glossary.htm) ·
-[Examples](https://www.treegrid.com/Examples) ·
-[Licensing](https://www.treegrid.com/Licensing)
-
-## Install FastGrid for your framework
-
-| Framework | Wrapper | Project generator | Documentation |
-| --- | --- | --- | --- |
-| Angular | `npm install fastgrid-angular` | `npm create fastgrid-angular@latest` | [Angular integration](https://www.treegrid.com/FDoc/FastGridAngular.html) |
-| React | `npm install fastgrid-react` | `npm create fastgrid-react@latest` | [React integration](https://www.treegrid.com/FDoc/FastGridReact.html) |
-| Vue | `npm install fastgrid-vue` | `npm create fastgrid-vue@latest` | [Vue integration](https://www.treegrid.com/FDoc/FastGridVue.html) |
-| Svelte | `npm install fastgrid-svelte` | `npm create fastgrid-svelte@latest` | [Svelte integration](https://www.treegrid.com/FDoc/FastGridSvelte.html) |
-| HTML / JavaScript | — | `npm create fastgrid-html@latest` | [HTML integration](https://www.treegrid.com/FDoc/FastGridHtml.html) |
-
-## Packages
-
-### Framework wrappers
-
-- [`fastgrid-angular`](https://www.npmjs.com/package/fastgrid-angular) —
-  official Angular data grid and spreadsheet wrapper.
-- [`fastgrid-react`](https://www.npmjs.com/package/fastgrid-react) —
-  official React data grid and spreadsheet wrapper.
-- [`fastgrid-vue`](https://www.npmjs.com/package/fastgrid-vue) —
-  official Vue data grid and spreadsheet wrapper.
-- [`fastgrid-svelte`](https://www.npmjs.com/package/fastgrid-svelte) —
-  official Svelte data grid and spreadsheet wrapper.
-
-### Project generators
-
-- [`create-fastgrid-angular`](https://www.npmjs.com/package/create-fastgrid-angular)
-- [`create-fastgrid-react`](https://www.npmjs.com/package/create-fastgrid-react)
-- [`create-fastgrid-vue`](https://www.npmjs.com/package/create-fastgrid-vue)
-- [`create-fastgrid-svelte`](https://www.npmjs.com/package/create-fastgrid-svelte)
-- [`create-fastgrid-html`](https://www.npmjs.com/package/create-fastgrid-html)
-
-The generators create ready-to-run starter applications, tutorials and advanced
-examples without requiring developers to manually configure the framework
-wrapper.
-
-## What is FastGrid?
-
-FastGrid is a browser-based data grid and tree grid designed for demanding web
-applications and large datasets.
-
-Core capabilities include:
-
-- virtual scrolling for millions of rows or columns;
-- editable cells with validation, formatting and Excel-like keyboard control;
-- row and column sorting, filtering, searching and grouping;
-- hierarchical rows, hierarchical columns and tree data;
-- pivot grids and aggregation;
-- independent scrollable and resizable row and column sections;
-- different column sets per row and different row sets per column section;
-- copy and paste with spreadsheet applications;
-- JSON, CSV and XLSX import;
-- XLSX, CSV, HTML and PDF export;
-- formulas and calculated values;
-- conditional formatting;
-- cell images, charts and custom icons;
-- responsive layouts and touch support;
-- TypeScript API definitions;
-- AI-assisted data analysis and grid control.
-
-## What is FastSheet?
-
-FastSheet is the spreadsheet-oriented configuration of the same FastGrid
-runtime. A single `FGridE.js` can support both FastGrid data grids and FastSheet
-workbooks in one web application.
-
-FastSheet is intended for use cases such as:
-
-- opening and editing XLSX files in the browser;
-- large web spreadsheets;
-- multiple sheets and workbooks;
-- editable formulas;
-- importing and exporting spreadsheet files;
-- spreadsheet formatting, images and charts;
-- AI-assisted spreadsheet operations.
-
-## FastGrid compared with a basic HTML table
-
-A basic HTML table is suitable for small, mostly static datasets. FastGrid is
-intended for interactive applications that require editing, virtual scrolling,
-tree structures, grouping, pivoting, formulas, advanced export or millions of
-records.
-
-FastGrid is a JavaScript data grid component, not a CSS table layout library.
-
-## Trial runtime and production runtime
-
-The public framework packages contain an evaluation version of the
-FastGrid/FastSheet runtime.
-
-- Wrapper, generator and example source code: open source.
-- Included trial `FGridE.js`: commercial evaluation software.
-- Registered `FGridE.js`: supplied separately to licensed customers and must
-  not be committed to this public repository or published to npm.
-
-Production applications replace the trial runtime with an externally supplied
-registered `FGridE.js`.
-
-## Repository structure
-
-```text
-fastgrid-angular/
-fastgrid-react/
-fastgrid-vue/
-fastgrid-svelte/
-
-create-fastgrid-angular/
-create-fastgrid-react/
-create-fastgrid-vue/
-create-fastgrid-svelte/
-create-fastgrid-html/
+```bash
+npm create fastgrid@latest my-grid
 ```
 
-Every public npm package has its own README, license notice and package metadata.
+With **Node.js 22.22.3+**, choose **Angular, React, Vue, Svelte or plain HTML**. Select `quick-start` for one grid or `examples` for large datasets and spreadsheets. See the [project selector](create-fastgrid/README.md) for details.
 
-## Documentation
+**License:** MIT wrappers, generators and examples. The included runtime is for evaluation. [Production use requires a commercial license.](https://www.treegrid.com/Licensing)
 
-- [FastGrid product page](https://www.treegrid.com/FastGrid)
-- [FastSheet product page](https://www.treegrid.com/FastSheet)
-- [Documentation index and glossary](https://www.treegrid.com/FDoc/Glossary.htm)
-- [API and attribute search](https://www.treegrid.com/FDoc/SearchAttr.html)
-- [Live examples](https://www.treegrid.com/Examples)
-- [Angular integration](https://www.treegrid.com/FDoc/FastGridAngular.html)
-- [React integration](https://www.treegrid.com/FDoc/FastGridReact.html)
-- [Vue integration](https://www.treegrid.com/FDoc/FastGridVue.html)
-- [Svelte integration](https://www.treegrid.com/FDoc/FastGridSvelte.html)
-- [HTML and JavaScript integration](https://www.treegrid.com/FDoc/FastGridHtml.html)
+[![FastGrid: orders grouped by region, with expandable rows, monthly totals and in-cell charts](.github/images/fastgrid-column-sets.png)](https://www.treegrid.com/FExamples/Complex/02-Sets/Sets.html)
 
-## Support and issue reporting
+[Open the grid](https://www.treegrid.com/FExamples/Complex/02-Sets/Sets.html) and use **Data** to switch from the 40,000-row sample shown here to the million-row dataset. The customer and monthly detail rows use different columns.
 
-Use GitHub Issues for reproducible problems in the open-source wrappers,
-generators and examples.
+## Choose your integration
 
-For FastGrid/FastSheet runtime support, licensing or commercial questions,
-contact COQsoft through the official support channels documented at
-[treegrid.com](https://www.treegrid.com).
+**Existing app?** Install the wrapper. **New project?** Run the generator instead. Click a command below for the package README or the framework name for the full integration guide.
 
-Security vulnerabilities should be reported privately according to the
-repository security policy.
+| Framework | Existing project | New project |
+| --- | --- | --- |
+| [Angular](https://www.treegrid.com/FDoc/FastGridAngular.html) | [`npm install fastgrid-angular`](fastgrid-angular/README.md) | [`npm create fastgrid-angular@latest`](create-fastgrid-angular/README.md) |
+| [React](https://www.treegrid.com/FDoc/FastGridReact.html) | [`npm install fastgrid-react`](fastgrid-react/README.md) | [`npm create fastgrid-react@latest`](create-fastgrid-react/README.md) |
+| [Vue](https://www.treegrid.com/FDoc/FastGridVue.html) | [`npm install fastgrid-vue`](fastgrid-vue/README.md) | [`npm create fastgrid-vue@latest`](create-fastgrid-vue/README.md) |
+| [Svelte](https://www.treegrid.com/FDoc/FastGridSvelte.html) | [`npm install fastgrid-svelte`](fastgrid-svelte/README.md) | [`npm create fastgrid-svelte@latest`](create-fastgrid-svelte/README.md) |
+| [HTML / JavaScript](https://www.treegrid.com/FDoc/FastGridHtml.html) | [Use `FGridE.js`](https://www.treegrid.com/FDoc/FastGridHtml.html) | [`npm create fastgrid-html@latest`](create-fastgrid-html/README.md) |
 
-## Licensing
+The Node.js requirement applies to the generators, not to rendering a grid in the browser.
 
-The framework wrappers, generators and example source code are open source.
+## What can you build?
 
-The trial and registered FastGrid/FastSheet `FGridE.js` runtime is distributed
-under separate COQsoft trial or commercial licensing terms. See the repository
-license and notice files for the exact scope.
+- **An order editor.** Validate changes, format cells, paste ranges and export data to CSV, XLSX, HTML or PDF.
+- **A tree grid.** Group rows and columns independently, or give summary and detail rows different layouts. Scroll through large datasets with virtual rendering.
+- **A pivot report.** [Try the pivot demo](https://www.treegrid.com/FExamples/Complex/03-Pivot/Pivot.html) and compare totals by location and date.
+- **A spreadsheet.** Edit formulas across multiple worksheets, format ranges and work with images and charts. [Open a million-row workbook](https://www.treegrid.com/FExamples/Complex/07-Excel1M/Excel1M.html).
+- **An optional AI assistant.** Connect your provider to the data and operations you allow. Keep credentials on the server.
+
+[Evaluate performance with your own data](PERFORMANCE.md) · [Explore all examples and tutorials](https://www.treegrid.com/Examples)
+
+## FastSheet: edit an XLSX workbook
+
+[![FastSheet: an audit workbook with a formula bar, a selected range and multiple worksheets](.github/images/fastsheet-xlsx.png)](https://www.treegrid.com/FExamples/Complex/05-Excel/Excel.html)
+
+[Open the workbook](https://www.treegrid.com/FExamples/Complex/05-Excel/Excel.html), select a cell with a formula and inspect the formula bar. To use your own file, see the XLSX example in your framework's README.
+
+## From evaluation to production
+
+The default wrapper entry point includes the FastGrid/FastSheet trial runtime. For production, load your licensed `FGridE.js` separately and use the wrapper's `/registered` entry point. For plain HTML, replace the trial script with your registered file. Never publish the registered runtime or a serial code to npm or GitHub.
+
+[License details](LICENSE.md) · [Notices](NOTICE.md) · [Commercial terms](https://www.treegrid.com/Licensing) · [Pricing](https://www.treegrid.com/Prices)
+
+## Resources and support
+
+COQsoft maintains these official integrations for [FastGrid](https://www.treegrid.com/FastGrid) and [FastSheet](https://www.treegrid.com/FastSheet). The repository contains the wrappers and example projects, not the commercial engine's source code.
+
+- [Documentation](https://www.treegrid.com/FDoc/Glossary.htm) · [API search](https://www.treegrid.com/FDoc/SearchAttr.html) · [Integration changelog](CHANGELOG.md) · [Product history](https://www.treegrid.com/News)
+- [COQsoft customer references](https://www.treegrid.com/References) · [Runtime support and sales](https://www.treegrid.com/Contacts)
+- [Report a wrapper or generator issue](https://github.com/coqsoft/fastgrid-frameworks/issues) with the package version, framework version and a minimal reproduction. Report security issues privately using the repository's security policy.

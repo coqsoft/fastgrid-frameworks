@@ -1,66 +1,69 @@
-# fastgrid-vue — Vue Data Grid and FastSheet Spreadsheet
+# FastGrid for Vue — Data Grid & XLSX Spreadsheet
 
 [![npm version](https://img.shields.io/npm/v/fastgrid-vue.svg)](https://www.npmjs.com/package/fastgrid-vue)
-[![npm downloads](https://img.shields.io/npm/dm/fastgrid-vue.svg)](https://www.npmjs.com/package/fastgrid-vue)
-[![TypeScript](https://img.shields.io/badge/TypeScript-yes-DDFF00.svg?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Vue 3.2+](https://img.shields.io/badge/Vue-3.2%2B-FF3E00?logo=vuedotjs&logoColor=white)](https://vuejs.org/)
+[![Vue 3.2+](https://img.shields.io/badge/Vue-3.2%2B-15657d.svg)](https://www.treegrid.com/FDoc/FastGridVue.html)
+[![TypeScript declarations](https://img.shields.io/badge/TypeScript-included-3178c6.svg)](https://www.treegrid.com/FDoc/FastGridVue.html)
 
-`fastgrid-vue` is the official Vue wrapper 
-for [**FastGrid**](https://www.treegrid.com/FastGrid.html) 
-and [**FastSheet**](https://www.treegrid.com/FastSheet.html)
-by COQsoft.
+Build an editable tree grid or an XLSX editor with a Vue single-file component. Bind data with `:src`, listen for edits with `@set-value` and access the grid through a template ref.
 
-Use it to add a high-performance Vue data grid, Vue tree grid or Vue
-spreadsheet to a JavaScript or TypeScript application. FastGrid supports virtual
-scrolling, large datasets, editable cells, sorting, filtering, grouping,
-pivoting, hierarchical data, formulas, XLSX/CSV import and export, charts,
-conditional formatting and AI-assisted operations.
-
-[Vue integration documentation](https://www.treegrid.com/FDoc/FastGridVue.html) ·
-[FastGrid](https://www.treegrid.com/FastGrid) ·
-[FastSheet](https://www.treegrid.com/FastSheet)
-
-## Installation
+**[Live grid](https://www.treegrid.com/FExamples/Complex/02-Sets/Sets.html)** · [Pivot table](https://www.treegrid.com/FExamples/Complex/03-Pivot/Pivot.html) · [XLSX editor](https://www.treegrid.com/FExamples/Complex/05-Excel/Excel.html) · [1M-row XLSX demo](https://www.treegrid.com/FExamples/Complex/07-Excel1M/Excel1M.html) · [Vue guide](https://www.treegrid.com/FDoc/FastGridVue.html) · [Pricing](https://www.treegrid.com/Prices)
 
 ```bash
 npm install fastgrid-vue
 ```
 
-## Quick start
+Need a new project? Use [`create-fastgrid-vue`](https://www.npmjs.com/package/create-fastgrid-vue) instead. COQsoft’s wrapper is MIT-licensed. The runtime is a [commercial trial](https://www.treegrid.com/Licensing).
+
+[![FastGrid: orders grouped by region, with expandable rows, monthly totals and in-cell charts](https://raw.githubusercontent.com/coqsoft/fastgrid-frameworks/main/.github/images/fastgrid-column-sets.png)](https://www.treegrid.com/FExamples/Complex/02-Sets/Sets.html)
+
+[Explore the live grid](https://www.treegrid.com/FExamples/Complex/02-Sets/Sets.html): expand a group to see how the same grid displays customer records, charts and monthly detail rows with different columns. Choose the million-row dataset under **Data** to test virtual scrolling.
+
+## Start a new Vue project
+
+If you don't already have an app, run this command with Node.js 22.22.3+ and npm:
+
+```bash
+npm create fastgrid-vue@latest my-grid
+```
+
+Choose `quick-start` for one grid or `examples` for large datasets, pivot tables and XLSX workbooks. Accept the prompt to install dependencies and start the dev server.
+
+## Render a grid
+
+Paste this into a Vue single-file component. For Nuxt or other SSR setups, render the grid on the client.
 
 ```vue
 <script setup>
 import { FastGrid } from "fastgrid-vue";
 
 const src = {
-   Cols: [
-      { id: "Name", Width: 180 },
-      { id: "Country", Width: 140 },
-      { id: "Orders", Type: "Number", Width: 100 }
-   ],
-   Head: [{
-      D: "Header",
-      V: {
-         Name: "Customer",
-         Country: "Country",
-         Orders: "Orders"
-      }
-   }],
+   Cols: ["Customer", "Country", "Orders"],
+   Head: [{ D: "Header", V: { Customer: "Customer", Country: "Country", Orders: "Orders" } }],
    Body: [
-      { V: { Name: "Alice", Country: "United States", Orders: 120 } },
-      { V: { Name: "Bob", Country: "Germany", Orders: 85 } },
-      { V: { Name: "Carol", Country: "Japan", Orders: 164 } }
+      { V: { Customer: "Alice", Country: "United States", Orders: 120 } },
+      { V: { Customer: "Bob", Country: "Germany", Orders: 85 } }
    ]
 };
 </script>
 
 <template>
-   <FastGrid
-      :src="src"
-      style="display:block;width:100%;height:500px"
-   />
+   <FastGrid :src="src" style="display:block;height:500px;width:100%" />
 </template>
 ```
+
+`Cols` defines the columns, `Head` sets their labels and `Body` supplies row values. Give the grid a height so it has space to scroll.
+
+## Open an XLSX workbook with FastSheet
+
+Keep the component above and replace its `src` definition with this one. Serve an XLSX file at `/reports/orders.xlsx` in your app, or change the URL to point to your file.
+
+```js
+const src = [{ Cfg: { Style: "Bare" } }, "/reports/orders.xlsx"];
+```
+
+[![FastSheet: an audit workbook with a formula bar, a selected range and multiple worksheets](https://raw.githubusercontent.com/coqsoft/fastgrid-frameworks/main/.github/images/fastsheet-xlsx.png)](https://www.treegrid.com/FExamples/Complex/05-Excel/Excel.html)
+
+[Try the sample workbook](https://www.treegrid.com/FExamples/Complex/05-Excel/Excel.html) or [open a million-row sheet](https://www.treegrid.com/FExamples/Complex/07-Excel1M/Excel1M.html). You can switch worksheets, edit formulas and format cell ranges without installing a second Vue package.
 
 ## Trial and registered runtime
 
@@ -90,30 +93,6 @@ import "./FGridE.js";
 
 Do not publish registered `FGridE.js` or serial code.
 
-## FastGrid and FastSheet
-
-Both products use the same runtime.
-
-FastGrid is intended for:
-
-- Vue data grids and editable tables;
-- tree grids and hierarchical rows;
-- virtual scrolling over large datasets;
-- sorting, filtering, grouping and searching;
-- pivot grids and aggregation;
-- formulas and conditional formatting;
-- XLSX, CSV, HTML and PDF export.
-
-FastSheet is intended for:
-
-- browser spreadsheet and workbook editing;
-- XLSX import and export;
-- multiple sheets;
-- formulas;
-- spreadsheet formatting;
-- images and charts;
-- AI-assisted spreadsheet operations.
-
 ## Accessing the FastGrid API with `ref`
 
 ```vue
@@ -121,6 +100,7 @@ FastSheet is intended for:
 import { ref } from "vue";
 import { FastGrid } from "fastgrid-vue";
 
+const src = { Cols: ["A"], Body: [{ V: ["Hello"] }] };
 const gridRef = ref(null);
 
 function readValue() {
@@ -133,7 +113,7 @@ function writeValue() {
 </script>
 
 <template>
-   <FastGrid ref="gridRef" :src="src" />
+   <FastGrid ref="gridRef" :src="src" style="height:320px" />
    <button @click="readValue">Read value</button>
    <button @click="writeValue">Write value</button>
 </template>
@@ -147,7 +127,6 @@ FastGrid events are exposed as Vue event props:
 <FastGrid
    :src="src"
    @set-value="onSetValue"
-   @ready="onReady"
    @click="onClick"
 />
 ```
@@ -163,7 +142,7 @@ The wrapper maps:
 @save      → FastGrid OnSave
 ```
 
-Example:
+Example handlers for a grid configured with `src`:
 
 ```js
 function onSetValue(grid, row, col, value, changes) {
@@ -189,19 +168,25 @@ The wrapper includes TypeScript declarations and can be used with Vue and
 import { ref } from "vue";
 import { FastGrid } from "fastgrid-vue";
 
+const src = { Cols: ["A"], Body: [{ V: ["Hello"] }] };
 const gridRef = ref<TGrid | null>(null);
 
 function writeValue(): void {
    gridRef.value?.Set(1, "A", "", "Updated", 1);
 }
 </script>
+
+<template>
+   <FastGrid ref="gridRef" :src="src" style="height:320px" />
+   <button @click="writeValue">Write value</button>
+</template>
 ```
 
 ## Large datasets and virtual scrolling
 
-FastGrid is designed for large browser datasets with virtualized rendering.
-Actual performance depends on browser, layout, enabled features, formulas, event
-handlers and data loading strategy.
+FastGrid renders visible cells instead of creating DOM elements for the entire dataset. In the [column sets demo](https://www.treegrid.com/FExamples/Complex/02-Sets/Sets.html), choose a larger dataset under **Data**, then scroll, sort and expand groups. Try the [pivot grid](https://www.treegrid.com/FExamples/Complex/03-Pivot/Pivot.html) to compare totals by location and date.
+
+Performance depends on your data format, browser, device, layout, event handlers, formulas and custom cell content. [Measure a representative workload](https://github.com/coqsoft/fastgrid-frameworks/blob/main/PERFORMANCE.md) before choosing a configuration.
 
 ## AI-assisted Vue data grids
 
@@ -218,17 +203,13 @@ The runtime is browser-oriented. If using Nuxt or another SSR environment,
 initialize the grid in a browser-only component or after browser mounting as
 appropriate for your application.
 
-## Documentation
+## Documentation and support
 
-- [FastGrid Vue integration](https://www.treegrid.com/FDoc/FastGridVue.html)
-- [FastGrid product page](https://www.treegrid.com/FastGrid)
-- [FastSheet product page](https://www.treegrid.com/FastSheet)
-- [Documentation index and glossary](https://www.treegrid.com/FDoc/Glossary.htm)
-- [API and attribute search](https://www.treegrid.com/FDoc/SearchAttr.html)
-- [Live examples](https://www.treegrid.com/Examples)
-- [Licensing](https://www.treegrid.com/Licensing)
-- [Prices](https://www.treegrid.com/Prices)
-- [Purchase](https://www.treegrid.com/Purchase)
+[Vue integration](https://www.treegrid.com/FDoc/FastGridVue.html) · [API search](https://www.treegrid.com/FDoc/SearchAttr.html) · [All examples](https://www.treegrid.com/Examples) · [Performance guide](https://github.com/coqsoft/fastgrid-frameworks/blob/main/PERFORMANCE.md)
+
+[Source](https://github.com/coqsoft/fastgrid-frameworks/tree/main/fastgrid-vue) · [Integration issues](https://github.com/coqsoft/fastgrid-frameworks/issues) · [Changelog](https://github.com/coqsoft/fastgrid-frameworks/blob/main/CHANGELOG.md) · [COQsoft support](https://www.treegrid.com/Contacts)
+
+[FastGrid](https://www.treegrid.com/FastGrid) · [FastSheet](https://www.treegrid.com/FastSheet) · [Customer references](https://www.treegrid.com/References) · [Licensing](https://www.treegrid.com/Licensing) · [Purchase](https://www.treegrid.com/Purchase)
 
 ## FAQ
 
@@ -277,6 +258,8 @@ Yes. AI integration is optional. FastGrid can be controlled entirely through
 its user interface and JavaScript/TypeScript API.
 
 ## License
+
+[License](https://github.com/coqsoft/fastgrid-frameworks/blob/main/fastgrid-vue/LICENSE.md) · [Notices](https://github.com/coqsoft/fastgrid-frameworks/blob/main/fastgrid-vue/NOTICE.md) · [Production licensing](https://www.treegrid.com/Licensing)
 
 The Vue wrapper source code is open source under the terms in `LICENSE.md`.
 

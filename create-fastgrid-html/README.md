@@ -1,193 +1,122 @@
-# create-fastgrid-html — HTML and JavaScript FastGrid starter
+# create-fastgrid-html — HTML / JavaScript grid and spreadsheet examples
 
 [![npm version](https://img.shields.io/npm/v/create-fastgrid-html.svg)](https://www.npmjs.com/package/create-fastgrid-html)
-[![npm downloads](https://img.shields.io/npm/dm/create-fastgrid-html.svg)](https://www.npmjs.com/package/create-fastgrid-html)
+[![Node.js 22.22.3+](https://img.shields.io/badge/Node.js-22.22.3%2B-29774f.svg)](https://nodejs.org/)
 
-`create-fastgrid-html` creates ready-to-run HTML and JavaScript projects 
-for [**FastGrid**](https://www.treegrid.com/FastGrid.html) 
-and [**FastSheet**](https://www.treegrid.com/FastSheet.html).
+Build an editable grid or a spreadsheet in plain HTML and JavaScript. Start with a single page, or try tree grids, pivot tables and XLSX files. No frontend framework is required.
 
-Use it when you want a browser data grid or spreadsheet without Angular, React,
-Vue or Svelte. The generated projects demonstrate FastGrid custom elements,
-direct JavaScript API usage, virtual scrolling, tree grids, pivot grids, XLSX
-workbooks, CSV data, formulas, charts and AI-assisted operations.
+**[Live grid](https://www.treegrid.com/FExamples/Complex/02-Sets/Sets.html)** · [Pivot table](https://www.treegrid.com/FExamples/Complex/03-Pivot/Pivot.html) · [XLSX editor](https://www.treegrid.com/FExamples/Complex/05-Excel/Excel.html) · [1M-row XLSX demo](https://www.treegrid.com/FExamples/Complex/07-Excel1M/Excel1M.html) · [HTML / JavaScript guide](https://www.treegrid.com/FDoc/FastGridHtml.html) · [Pricing](https://www.treegrid.com/Prices)
 
-[HTML integration documentation](https://www.treegrid.com/FDoc/FastGridHtml.html) ·
-[FastGrid](https://www.treegrid.com/FastGrid) ·
-[FastSheet](https://www.treegrid.com/FastSheet)
-
-## Create a project
+Already have a page? [Embed the script directly](https://www.treegrid.com/FDoc/FastGridHtml.html) without a generator.
 
 ```bash
-npm create fastgrid-html@latest my-fastgrid-app
+npm create fastgrid-html@latest my-grid
 ```
 
-Alternative:
+Use Node.js 22.22.3+ and a folder name that does not exist yet. Select `quick-start` for one page or `examples` for a grid like this one.
+
+The examples include an evaluation runtime. [Production requires a commercial license.](https://www.treegrid.com/Licensing)
+
+[![FastGrid: orders grouped by region, with expandable rows, monthly totals and in-cell charts](https://raw.githubusercontent.com/coqsoft/fastgrid-frameworks/main/.github/images/fastgrid-column-sets.png)](https://www.treegrid.com/FExamples/Complex/02-Sets/Sets.html)
+
+[Explore the grid](https://www.treegrid.com/FExamples/Complex/02-Sets/Sets.html) and use **Data** to compare different dataset sizes.
+
+## Run the project
+
+Answer **yes** to run the local `serve` tool on port 3000 and open the browser, or open `my-grid/index.html` directly for the minimal example.
+
+For tutorials and examples that fetch local files, use HTTP rather than `file://`. If you declined automatic startup, you can run:
 
 ```bash
-npx create-fastgrid-html@latest my-fastgrid-app
+cd my-grid
+python -m http.server 8000 --bind 127.0.0.1
 ```
 
-The generator provides:
+With Python 3 installed, open `http://127.0.0.1:8000/`. A static HTTP server does not run the SQL or PDF backend examples.
 
-| Template | Purpose |
-| --- | --- |
-| `quick-start` | Minimal HTML page with one FastGrid and JavaScript API examples |
-| `examples` | FastGrid and FastSheet tutorials, large grids, spreadsheets, XLSX, SQL database and optional local Node server examples |
+## Choose a template
 
-## Run the generated project
+| Choice | Template | What you get |
+| --- | --- | --- |
+| 1 | `quick-start` | One HTML page with a grid and JavaScript API examples. |
+| 2 | `examples` | Tutorials, large grids, XLSX workbooks, SQL and file examples with an optional local Node.js server. |
 
-The generated project contains an `index.html`.
-
-For the minimal quick start, open it directly in a browser:
-
-```text
-my-fastgrid-app/index.html
-```
-
-For tutorials or examples that load local files, use a local HTTP server instead
-of opening the file with `file://`:
+**Want the full examples?** Use this command instead of the one above to skip the template menu. The startup prompt still appears.
 
 ```bash
-npx serve .
+npm create fastgrid-html@latest my-examples -- --template examples
 ```
 
-or:
+You can also launch the interactive generator with `npx create-fastgrid-html@latest my-grid`. To pick another framework, use [`create-fastgrid`](https://www.npmjs.com/package/create-fastgrid).
 
-```bash
-python -m http.server 8000
-```
+## Edit an XLSX workbook with FastSheet
 
-Then open the displayed local URL.
+[Open the workbook](https://www.treegrid.com/FExamples/Complex/05-Excel/Excel.html), select a range and change its borders. Switch worksheets to inspect formulas and formatting.
 
-## FastGrid in plain HTML
+[![FastSheet: choosing a border color for a range of cells in a workbook](https://raw.githubusercontent.com/coqsoft/fastgrid-frameworks/main/.github/images/fastsheet-formatting.png)](https://www.treegrid.com/FExamples/Complex/05-Excel/Excel.html)
+
+## Use FastGrid in your own project
+
+## Add a grid to an existing page
+
+Place the trial `FGridE.js` from the quick start next to your page. This example defines the layout and rows inline:
 
 ```html
-<script src="FGridE.js"></script>
-
+<script src="./FGridE.js"></script>
 <fast-grid
    id="Grid1"
-   src="['Layout1','Events1']"
-   style="display:block;height:500px">
+   src='{ Cols:["A","B"], Head:["Header"], Body:[{ V:[1,2] },{ V:[3,4] }] }'
+   style="display:block;height:380px">
 </fast-grid>
 ```
 
-FastGrid can also be created inside an existing HTML element:
+Or use the JavaScript API instead of the custom element. This version logs the initial cell value, edits and clicks.
 
 ```html
-<div id="GridTag" style="height:500px"></div>
-
+<script src="./FGridE.js"></script>
+<div id="GridTag" style="height:380px"></div>
 <script>
-   const grid = FGrid.FastGrid(
-      {
-         Cols: ["A", "B", "C"],
-         Head: ["Header"],
-         Body: [
-            { V: [1, 2, 3] },
-            { V: [4, 5, 6] }
-         ]
-      },
-      "GridTag"
-   );
-</script>
-```
-
-## FastGrid JavaScript API
-
-```html
-<script>
-   const grid = FGrid.Grids.Grid1;
-
-   console.log(grid.Get(1, "A"));
-   grid.Set(1, "A", "", "Updated", 1);
-</script>
-```
-
-## FastGrid events
-
-```html
-<script>
-   function onSetValue(grid, row, col, value, changes) {
-      if(changes && row && col) {
-         console.log("Changed", row.id, col.id, value);
-      }
-   }
-
-   function onClick(grid, row, col) {
-      if(row && col) {
-         console.log("Clicked", row.id, col.id);
-      }
-   }
-
-   FGrid.Sources.Events = {
+   FGrid.FastGrid({
+      Cols: ["A", "B"],
+      Head: ["Header"],
+      Body: [{ V: [1, 2] }, { V: [3, 4] }],
       Events: {
-         OnSetValue: onSetValue,
-         OnClick: onClick
+         OnReady(grid) {
+            console.log(grid.Get(1, "A"));
+         },
+         OnSetValue(grid, row, col, value, changes) {
+            if (changes && row && col) console.log(row.id, col.id, value);
+         },
+         OnClick(grid, row, col) {
+            if (row && col) console.log("Clicked", row.id, col.id);
+         }
       }
-   };
+   }, "GridTag");
 </script>
 ```
 
-## FastGrid and FastSheet
+For the custom element with `id="Grid1"`, run this after the grid is ready:
 
-FastGrid and FastSheet use the same runtime.
-
-FastGrid is a high-performance JavaScript/TypeScript data grid intended for:
-
-- JavaScript data grids;
-- HTML data tables;
-- tree grids and hierarchical data;
-- virtual scrolling over large datasets;
-- editing, sorting, filtering and grouping;
-- pivot grids;
-- formulas and conditional formatting;
-- XLSX, CSV, HTML and PDF export;
-- AI-assisted data operations
-
-FastSheet is intended for:
-
-- browser spreadsheet and workbook editing;
-- XLSX import and export;
-- multiple sheets;
-- formulas;
-- spreadsheet formatting;
-- images and charts;
-- AI-assisted spreadsheet operations.
-
-## Trial and registered runtime
-
-The generated project contains the trial `FGridE.js` for evaluation.
-
-Production applications must replace it with an externally supplied registered
-runtime obtained under the appropriate COQsoft license.
-
-The registered runtime and serial code must not be published to npm or GitHub.
+```js
+const grid = FGrid.Grids.Grid1;
+console.log(grid.Get(1, "A"));
+grid.Set(1, "A", "", "Updated", 1);
+```
 
 ## Local example server
 
-The advanced examples may contain an optional local Node.js server for
-demonstrating file, SQL and PDF integration.
-
-The example server is for localhost development only. Do not deploy it to the
-public internet without adding authentication, authorization, path validation,
-parameterized SQL, request-size limits, restrictive CORS and secure process
-isolation.
-
-## Documentation
-
-- [FastGrid HTML](https://www.treegrid.com/FDoc/FastGridHtml.html)
-- [FastGrid](https://www.treegrid.com/FastGrid) with full product description and online examples
-- [FastSheet](https://www.treegrid.com/FastSheet) with full product description and online examples
-- [Documentation index](https://www.treegrid.com/FDoc/Glossary.htm)
-- [API and attribute search](https://www.treegrid.com/FDoc/SearchAttr.html)
-- [Live examples](https://www.treegrid.com/Examples)
-- [Licensing](https://www.treegrid.com/Licensing)
+The optional Node.js server demonstrates features such as file access, SQL and PDF export. Use it for local development only. Do not expose it to the public internet. Production services need authentication, authorization, path validation, parameterized SQL, request size limits, a restrictive CORS policy and process isolation.
 
 ## License
 
-The generator and generated HTML/JavaScript source code are open source under
-the terms in `LICENSE.md`.
+The [MIT license](https://github.com/coqsoft/fastgrid-frameworks/blob/main/create-fastgrid-html/LICENSE.md) covers the generator and example source, not the commercial FastGrid/FastSheet runtime. Generated examples use the trial runtime for evaluation. [Production requires a commercial license.](https://www.treegrid.com/Licensing)
 
-The included trial `FGridE.js` remains commercial COQsoft evaluation software.
-Production use requires an appropriate FastGrid/FastSheet license and a
-separately supplied registered runtime.
+In HTML, replace the trial script with your registered `FGridE.js`. Never publish a registered runtime or serial code to npm or GitHub. [Read the notices](https://github.com/coqsoft/fastgrid-frameworks/blob/main/create-fastgrid-html/NOTICE.md).
+
+## Documentation and support
+
+[HTML / JavaScript integration](https://www.treegrid.com/FDoc/FastGridHtml.html) · [API search](https://www.treegrid.com/FDoc/SearchAttr.html) · [All examples](https://www.treegrid.com/Examples) · [Performance guide](https://github.com/coqsoft/fastgrid-frameworks/blob/main/PERFORMANCE.md)
+
+[Source](https://github.com/coqsoft/fastgrid-frameworks/tree/main/create-fastgrid-html) · [Integration issues](https://github.com/coqsoft/fastgrid-frameworks/issues) · [Changelog](https://github.com/coqsoft/fastgrid-frameworks/blob/main/CHANGELOG.md) · [COQsoft support](https://www.treegrid.com/Contacts)
+
+[FastGrid](https://www.treegrid.com/FastGrid) · [FastSheet](https://www.treegrid.com/FastSheet) · [Customer references](https://www.treegrid.com/References) · [Licensing](https://www.treegrid.com/Licensing) · [Purchase](https://www.treegrid.com/Purchase)

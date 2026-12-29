@@ -113,6 +113,7 @@
     "./create-*/*/*/*"
   ],
   "scripts": {
+    "check:docs": "node .github/scripts/check-package-docs.mjs",
     "react-quick-start": "npm run dev -w create-fastgrid-react/quick-start",
     "react-quick-start-typescript": "npm run dev -w create-fastgrid-react/quick-start-typescript",
     "react-tutorials": "npm run dev -w create-fastgrid-react/tutorials",

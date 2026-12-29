@@ -16,10 +16,9 @@ fastgrid v${packageJson.version}
 
 Install the official FastGrid wrapper for the detected frontend framework.
 
-Usage:
-  npx fastgrid
-  npx fastgrid --framework angular
-  npm exec fastgrid -- --framework react
+Usage (local checkout only; replace the path to the script):
+  node /path/to/fastgrid-frameworks/fastgrid/fastgrid.mjs --dry-run
+  node /path/to/fastgrid-frameworks/fastgrid/fastgrid.mjs --framework react
 
 Options:
   --framework <angular|react|vue|svelte>

@@ -40,7 +40,7 @@ for(const name in distPackageJson.exports){
 for(const name of [ "module","types","typings","exports","sideEffects" ]){
    if(distPackageJson[name] !== undefined) packageJson[name] = prefixDist(distPackageJson[name],"");
    }
-packageJson.files = [ "dist","README.md","LICENSE" ];
+packageJson.files = [ "dist","README.md","LICENSE.md","NOTICE.md" ];
 fs.writeFileSync(packageJsonPath,JSON.stringify(packageJson,null,3)+"\n");
 fs.rmSync(distPackageJsonPath,{ force:true });
 fs.rmSync(path.join(distDirectory,"registered","package.json"),{ force:true });
